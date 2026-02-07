@@ -91,12 +91,12 @@ void FChanneldCharacterReplicator::Tick(float DeltaTime)
 		Character->RepRootMotion.MovementBaseBoneName = Character->GetBasedMovement().BoneName;
 		if (RootMotionMontageInstance)
 		{
-			Character->RepRootMotion.AnimMontage		= RootMotionMontageInstance->Montage;
+			Character->RepRootMotion.Animation = RootMotionMontageInstance->Montage;
 			Character->RepRootMotion.Position			= RootMotionMontageInstance->GetPosition();
 		}
 		else
 		{
-			Character->RepRootMotion.AnimMontage = nullptr;
+			Character->RepRootMotion.Animation = nullptr;
 		}
 
 		Character->RepRootMotion.AuthoritativeRootMotion = Character->GetCharacterMovement()->CurrentRootMotion;

@@ -36,11 +36,13 @@ namespace
 		if (!JsonValue)
 		{
 			UE_LOG(LogTemp, Error, TEXT("Unable to find field '%s' in '%s'"), FieldName, Outer);
+			return;
 		}
 
 		if ((*JsonValue)->Type != TJsonFieldType<T>::Value)
 		{
-			UE_LOG(LogTemp, Error, TEXT("Field '%s' in '%s' is the wrong type"), Outer);
+			UE_LOG(LogTemp, Error, TEXT("Field '%s' in '%s' is the wrong type"), FieldName, Outer);
+			return;
 		}
 
 		(*JsonValue)->AsArgumentType(OutVal);

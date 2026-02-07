@@ -320,7 +320,7 @@ FReply SChanneldClassPicker::OnDrop(const FGeometry& MyGeometry, const FDragDrop
 		// Find the class/blueprint path
 		if (UnloadedClassOp->HasAssets())
 		{
-			AssetPath = UnloadedClassOp->GetAssets()[0].ObjectPath.ToString();
+			AssetPath = UnloadedClassOp->GetAssets()[0].GetSoftObjectPath().ToString();
 		}
 		else if (UnloadedClassOp->HasAssetPaths())
 		{

@@ -731,7 +731,7 @@ bool UChannelDataView::CheckUnspawnedChannelDataState(Channeld::ChannelId ChId, 
 	UClass* ObjClass = LoadObject<UClass>(nullptr, ClassPath);
 	if (ObjClass == nullptr)
 	{
-		UE_LOG(LogChanneld, Warning, TEXT("Failed to load class from unreal_class_path: %s, proto field: %s, channel id: %u"), *ClassPath, UTF8_TO_TCHAR(Descriptor->full_name().c_str()), ChId);
+		UE_LOG(LogChanneld, Warning, TEXT("Failed to load class from unreal_class_path: %s, proto field: %s, channel id: %u"), ClassPath, UTF8_TO_TCHAR(Descriptor->full_name().c_str()), ChId);
 		return false;
 	}
 	
@@ -792,7 +792,7 @@ UClass* UChannelDataView::LoadClassFromProto(const google::protobuf::Descriptor*
 	UClass* Class = LoadObject<UClass>(nullptr, ClassPath);
 	if (Class == nullptr)
 	{
-		UE_LOG(LogChanneld, Warning, TEXT("Failed to load class from unreal_class_path: %s, proto field: %s"), *ClassPath, UTF8_TO_TCHAR(Descriptor->full_name().c_str()));
+		UE_LOG(LogChanneld, Warning, TEXT("Failed to load class from unreal_class_path: %s, proto field: %s"), ClassPath, UTF8_TO_TCHAR(Descriptor->full_name().c_str()));
 		return nullptr;
 	}
 	return Class;

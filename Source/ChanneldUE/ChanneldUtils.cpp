@@ -3,6 +3,7 @@
 #include "ChanneldGameInstanceSubsystem.h"
 #include "ChanneldNetDriver.h"
 #include "ChanneldTypes.h"
+#include "Misc/EngineNetworkCustomVersion.h"
 
 TMap<uint32, TSharedRef<unrealpb::UnrealObjectRef>> ChanneldUtils::ObjRefCache;
 UChanneldNetConnection* ChanneldUtils::NetConnForSpawn;
@@ -715,7 +716,7 @@ bool ChanneldUtils::SerializeNewActor_Server(UNetConnection* Connection, UPackag
 		FNetworkGUID ArchetypeNetGUID;
 		PackageMap->SerializeObject(Ar, UObject::StaticClass(), Archetype, &ArchetypeNetGUID);
 
-		if (Ar.IsSaving() || (Connection && (Connection->EngineNetworkProtocolVersion >= EEngineNetworkVersionHistory::HISTORY_NEW_ACTOR_OVERRIDE_LEVEL)))
+		if (Ar.IsSaving() /*|| (Connection->GetNetworkCustomVersion(FEngineNetworkCustomVersion::Guid) >= FEngineNetworkCustomVersion::NewActorOverrideLevel)*/)
 		{
 			PackageMap->SerializeObject(Ar, ULevel::StaticClass(), ActorLevel);
 		}
@@ -919,9 +920,8 @@ bool ChanneldUtils::SerializeNewActor_Server(UNetConnection* Connection, UPackag
 
 void ChanneldUtils::RegisterNetGUID_Server_NoWarning(TSharedPtr<FNetGUIDCache> GuidCache, const FNetworkGUID& NetGUID, UObject* Object)
 {
-	check( Object != NULL );
+	check( IsValid(Object));
 	check( GuidCache->IsNetGUIDAuthority() );				// Only the server should call this
-	check( !Object->IsPendingKill() );
 	check( !NetGUID.IsDefault() );
 	check( !GuidCache->ObjectLookup.Contains( NetGUID ) );	// Server should never add twice
 
