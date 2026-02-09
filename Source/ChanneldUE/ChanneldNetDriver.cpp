@@ -1136,7 +1136,10 @@ void UChanneldNetDriver::SetWorld(UWorld* InWorld)
 	if (World)
 	{
 		FStaticGuidRegistry::RegisterStaticObjects(this);
-
+		if (IsServer())
+		{
+			GuidCache->AssignNewNetGUID_Server(InWorld->GetWorldSettings());
+		}
 		while (ClientDeferredSpawnMessages.Num() > 0)
 		{
 			HandleSpawnObject(ClientDeferredSpawnMessages.Pop(false));
