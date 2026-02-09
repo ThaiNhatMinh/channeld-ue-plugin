@@ -15,19 +15,22 @@ UChanneldCookCommandlet::UChanneldCookCommandlet(const FObjectInitializer& Objec
 
 int32 UChanneldCookCommandlet::Main(const FString& CmdLineParams)
 {
-	auto CommandletClass = Cast<UClass>(StaticFindFirstObject(UClass::StaticClass(), TEXT("CookCommandlet"), EFindFirstObjectOptions::None, ELogVerbosity::Warning, TEXT("looking for commandlet")));
-	if (!CommandletClass) {
-		UE_LOG(LogTemp, Warning, TEXT("Can't find CookCommandlet"));
-		return -1;
-	}
-	UCommandlet* Commandlet = NewObject<UCommandlet>(GetTransientPackage(), CommandletClass);
-	FGCObjectScopeGuard ScopeGuard(Commandlet);
+	//auto CommandletClass = Cast<UClass>(StaticFindFirstObject(UClass::StaticClass(), TEXT("CookCommandlet"), EFindFirstObjectOptions::None, ELogVerbosity::Warning, TEXT("looking for commandlet")));
+	//if (!CommandletClass) {
+	//	UE_LOG(LogTemp, Warning, TEXT("Can't find CookCommandlet"));
+	//	return -1;
+	//}
 
-	PRIVATE_GIsRunningCookCommandlet = true;
-	auto ErrorLevel = Commandlet->Main(CmdLineParams);
-	if (ErrorLevel) {
-		UE_LOG(LogTemp, Warning, TEXT("Execute cook error:%d"), ErrorLevel);
-	}
+	//UE_LOG(LogTemp, Warning, TEXT("AAAAAAAAAAAAAAAAAAAAA=%s"), *GetNameSafe(CommandletClass));
+
+	//UCommandlet* Commandlet = NewObject<UCommandlet>(GetTransientPackage(), CommandletClass);
+	//FGCObjectScopeGuard ScopeGuard(Commandlet);
+
+	//PRIVATE_GIsRunningCookCommandlet = true;
+	//auto ErrorLevel = Commandlet->Main(CmdLineParams);
+	//if (ErrorLevel) {
+	//	UE_LOG(LogTemp, Warning, TEXT("Execute cook error:%d"), ErrorLevel);
+	//}
 	return 0;
 }
 #else
